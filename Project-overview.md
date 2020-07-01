@@ -43,7 +43,7 @@ When launched, the front-end will first send a request to the back-end of all re
 
 This will be done for every server configured (or detected) in the same network. The server is already securely locked once the key has been disabled, which is a matter of milliseconds once the HTTP request reached the server. The subsequent reboot is an additional safety measure to be absolutely sure that no mount points or applications are still lingering around.
 
-![](../../blob/docs/locking_sequence.png)
+![](../blob/docs/locking_sequence.png)
 
 [dmcrypt]: https://en.wikipedia.org/wiki/Dm-crypt
 [mdns]: https://en.wikipedia.org/wiki/Multicast_DNS

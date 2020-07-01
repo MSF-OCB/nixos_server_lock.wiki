@@ -14,7 +14,7 @@ The main requirements were the following:
 1. The application should not rely on any internet connectivity.
 
 # Architecture
-The data partition of all our servers, which contains all the actual data, is encrypted with an [industry-standard encryption scheme][dmcrypt]. The encrypted password can be unlocked with either of two keys:
+The data partition of all our servers, the part of the hard disk which contains all of the actual sensitive data, is encrypted with an [industry-standard encryption scheme][dmcrypt]. The encrypted partition can be unlocked with either of two keys:
 1. the primary key used during normal operations which the server can obtain while booting. and
 1. a backup key which is created during server installation and kept securely by the HQ IT unit in order to be able to recover the data if the primary key would somehow be lost (or disabled).
 

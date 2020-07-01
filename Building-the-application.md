@@ -10,7 +10,9 @@ To build the application, you simply run
 ```
   nix build
 ```
-which will build both components and create a link called `result` pointing to the result of the build in the nix store.
+which will build both components and create a link called `result` pointing to the result of the build in the nix store. When developing, you can add `--arg production "false"` as an argument to speed up the build by skipping the javascript minifaction.
+
+The frontend and backend can also be built independently by descending into the corresponding directory and running the same command.
 
 # Running
 

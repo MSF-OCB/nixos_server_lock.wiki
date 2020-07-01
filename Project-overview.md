@@ -16,7 +16,7 @@ The main requirements were the following:
 # Architecture
 The data partition of all our servers, the part of the hard disk which contains all of the actual sensitive data, is encrypted with an [industry-standard encryption scheme][dmcrypt]. The encrypted partition can be unlocked with either of two keys:
 1. the primary key used during normal operations which the server can obtain while booting; and
-1. a backup key which is created during server installation and kept securely by the HQ IT unit in order to be able to recover the data if the primary key would somehow be lost (or disabled).
+1. a backup key which is created during the server installation and securely kept by the HQ IT unit in order to be able to recover the data and restore functionality if the primary key would somehow be lost (or deliberately disabled).
 
 A safe, and very fast method to render this data partition inaccessible, therefore consist in securely deactivating the primary key so that it no longer unlocks the data partition. The server will remain fully functional and remotely manageable, but the application data stored on it will not be accessible and any applications needing this data, will not be started any more.
 

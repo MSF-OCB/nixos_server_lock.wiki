@@ -37,9 +37,9 @@ The configuration contains the list of servers to lock in this project (we might
 
 The front-end is a single-page web application written in Elm. When accessed, it retrieves the configuration from the back-end, and presents a first view where the user needs to enter a verification text (to prevent accidental locking) and can then press the button to launch the process.
 When launched, the front-end will first send a request to the back-end of all required servers instructing them to lock themselves, retrying for a pre-defined number of times when unsuccessful, and then proceed to poll the `verify` end-point until the server indicates to have:
-1. successfully disabled the primary key for the partition;
-1. rebooted to make sure that the partition is not mounted any more and that any applications relying on this partition have been stopped;
-1. ran a couple of sanity checks (partition no longer mounted, uptime confirms reboot).
+1. successfully disabled the primary key for the data partition;
+1. rebooted to make sure that the data partition is not mounted any more and that any applications relying on this partition have been stopped;
+1. ran a couple of sanity checks (data partition no longer mounted, uptime confirms that a reboot has taken place).
 
 This will be done for every server configured (or detected) in the same network. The server is already securely locked once the key has been disabled, which is a matter of milliseconds once the HTTP request reached the server. The subsequent reboot is an additional safety measure to be absolutely sure that no mount points or applications are still lingering around.
 

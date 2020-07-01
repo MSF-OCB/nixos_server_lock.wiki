@@ -14,6 +14,7 @@ The main requirements were the following:
 1. The application should not rely on any internet connectivity.
 
 # Architecture
+## Principle
 The data partition of all our servers, the part of the hard disk which contains all of the actual sensitive data, is encrypted with an [industry-standard encryption scheme][dmcrypt]. The encrypted partition can be unlocked with either of two keys:
 1. the primary key used during normal operations which the server can obtain while booting; and
 1. a backup key which is created during the server installation and securely kept by the HQ IT unit in order to be able to recover the data and restore functionality if the primary key would somehow be lost (or deliberately disabled).
@@ -24,5 +25,24 @@ To summarise, we rely on the encryption of the data partition to protect our dat
 
 When needed, we can use the backup key kept at HQ to re-activate the disabled primary key, restoring all functionality as before.
 
-[dmcrypt]: https://en.wikipedia.org/wiki/Dm-crypt
+The web application can lock multiple servers at the same time, so typically we would configure all servers in the same network so that locking one, automatically locks all the others as well.
 
+## Technical
+
+The application consists of a front-end and a back-end.
+
+The back-end is a Python application based on Flask which serves the front-end and exposes a set of REST endpoints, allowing the front-end to obtain it's configuration and to send the requests to lock the server and to verify whether locking succeeded.
+
+The configuration contains the list of servers to lock in this project (we might consider automatically detecting this using [mDNS][mdns] and [Avahi][avahi] instead of relying on a static configuration). 
+
+The front-end is a single-page web application written in Elm. When accessed, it retrieves the configuration from the back-end, and presents a first view where the user needs to enter a verification text (to prevent accidental locking) and can then press the button to launch the process.
+When launched, the front-end will first send a request to the back-end of all required servers instructing them to lock themselves, retrying for a pre-defined number of times when unsuccessful, and then proceed to poll the `verify` end-point until the server indicates to have:
+1. successfully disabled the primary key for the partition;
+1. rebooted to make sure that the partition is not mounted any more and that any applications relying on this partition have been stopped;
+1. ran a couple of sanity checks (partition no longer mounted, uptime confirms reboot).
+
+This will be done for every server configured (or detected) in the same network. The server is already securely locked once the key has been disabled, which is a matter of milliseconds once the HTTP request reached the server. The subsequent reboot is an additional safety measure to be absolutely sure that no mount points or applications are still lingering around.
+
+[dmcrypt]: https://en.wikipedia.org/wiki/Dm-crypt
+[mdns]: https://en.wikipedia.org/wiki/Multicast_DNS
+[avahi]: https://en.wikipedia.org/wiki/Avahi_%28software%29

@@ -1,2 +1,3 @@
-Main pages:
-* [Building the application](Building-the-application).
+[Project overview](Project-overview)
+
+[Building the application](Building-the-application)

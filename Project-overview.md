@@ -1,4 +1,4 @@
-# Aim
+# Motivation
 
 The aim of this project is to provide field staff with the possibility to **quickly, easily, and autonomously secure the data partition of a server in case of emergencies**.
 To reach this goal, we developed a small web application which will be included in our standard server configuration and which will allow

@@ -10,7 +10,7 @@ Whenever required, a **backup key** can be used to re-enable the decryption key 
 The main requirements were the following:
 1. The application should be as easy-to-use as possible, given that it will be mainly used during high-stress emergency situations.
 1. The operation of securing the servers should be quick (matter of seconds). We cannot afford needing to wipe the whole hard drive.
-1. The application should be accessible from anywhere within the local network, without authentication, we prefer an (accidental) denial of service attack over the potential loss of data.
+1. The application should be accessible from anywhere within the local network, without authentication, we prefer an (accidental) denial of service attack rather than an unwanted disclosure of data.
 1. The application should not rely on any internet connectivity.
 
 # Architecture

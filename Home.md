@@ -1,5 +1,5 @@
 # Panic button
 
-[Solution overview](Project-overview)
+[Solution overview](Solution-overview)
 
 [Building the application](Building-the-application)

@@ -1,3 +1,7 @@
+* Product owner: [Thierry Sikora](mailto:thierry.sikora@brussels.msf.org)
+* Point of contact: [Ramses de Norre](mailto:ramses.denorre@brussels.msf.org)
+* Target users: field staff
+
 # Motivation
 
 The aim of this project is to provide field staff with the possibility to **quickly, easily, and autonomously secure the data partition of a server in case of emergencies**.

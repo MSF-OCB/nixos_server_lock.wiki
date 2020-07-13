@@ -19,7 +19,8 @@ The main requirements were the following:
 1. If a site has multiple (compatible) servers deployed, they should all be locked by a single action.
 
 # Limitations
-1. We only support servers using our [standard NixOS config][nixos_config].
+1. We only support servers using our [standard NixOS config][nixos_config],
+   even though the application could probably be integrated on other platforms as well.
 1. Servers all need to be able to reach each other over the (local) network in order to be locked with a single action.
 1. The servers to be locked are currently configured statically, this could be automated (see below).
 

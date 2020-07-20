@@ -45,7 +45,7 @@ The back-end is a Python application based on Flask which serves the front-end a
 Besides some parameters like the amount of retries and the time between polls, the configuration contains the list of servers to lock in this project (we might consider automatically detecting this using [mDNS][mdns] and [Avahi][avahi] instead of relying on a static configuration). 
 
 The front-end is a single-page web application written in Elm. When accessed, it retrieves the configuration from the back-end, and presents a first view where the user needs to enter a verification text (to prevent accidental locking) and can then press the button to launch the process.
-When launched, the front-end will first send a request to the back-end of all required servers instructing them to lock themselves, retrying for a pre-defined number of times when unsuccessful, and then proceed to poll the `verify` end-point until the server indicates to have:
+When launched, the front-end will, concurrently, send a request to the back-end of each configured target server, instructing them to lock themselves, retrying for a pre-defined number of times when unsuccessful. Subsequently, we will poll the `verify` end-point of every server until the server indicates to have:
 1. successfully disabled the primary key for the data partition;
 1. rebooted to make sure that the data partition is not mounted any more and that any applications relying on this partition have been stopped;
 1. ran a couple of sanity checks (data partition no longer mounted, uptime confirms that a reboot has taken place).

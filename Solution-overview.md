@@ -61,8 +61,12 @@ We summarise this protocol in the following sequence diagram:
 
 The Panic Button service will be deployed as a NixOS module and be part of our standard server configuration. We can enable or disable and configure this service on a per-server basis. The NixOS module integrating this application into our config can be found [here][nixos_panic_button].
 
+## Re-enabling the key
+More information can be found on [this page][reenabling_key].
+
 [dmcrypt]: https://en.wikipedia.org/wiki/Dm-crypt
 [nixos_config]: https://github.com/msf-ocb/nixos
 [mdns]: https://en.wikipedia.org/wiki/Multicast_DNS
 [avahi]: https://en.wikipedia.org/wiki/Avahi_%28software%29
 [nixos_panic_button]: https://github.com/MSF-OCB/NixOS/blob/master/modules/panic_button.nix
+[reenabling_key]: https://github.com/MSF-OCB/NixOS/wiki/Disabling-and-reenabling-a-key-file
